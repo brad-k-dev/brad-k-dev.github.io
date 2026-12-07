@@ -129,6 +129,8 @@ def html(lang):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(t['title'])}</title>
 <meta name="description" content="{escape(t['desc'])}">
+<meta name="google-site-verification" content="OCTPneBe4vj1QeIcSyFVbSkTe37-fSuRtBiVnoZ0WiU">
+<meta name="naver-site-verification" content="6e1af2137c9187a4243309ac7e2573ee3f75bdf1">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ko" href="{BASE}/">
 <link rel="alternate" hreflang="en" href="{BASE}/en/">
