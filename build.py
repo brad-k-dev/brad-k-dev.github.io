@@ -58,6 +58,7 @@ CSS = """
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
 main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
 header { text-align: center; margin-bottom: 28px; }
+.logo { display: block; width: 170px; height: auto; margin: 0 auto 14px; }
 h1 { font-size: 34px; margin: 0; letter-spacing: -0.5px; }
 .tag { font-size: 18px; margin: 2px 0 12px; color: var(--pink); font-weight: 600; }
 .intro { color: var(--soft); margin: 0 auto; max-width: 34em; }
@@ -86,7 +87,7 @@ def json_ld(lang, t):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": f"{BASE}/#org", "name": BRAND, "alternateName": BRAND_KO,
-             "url": f"{BASE}/", "email": EMAIL, "description": t["intro"]},
+             "url": f"{BASE}/", "logo": f"{BASE}/images/offtask-icon.png", "email": EMAIL, "description": t["intro"]},
             {"@type": "ItemList", "name": t["apps"], "itemListElement": [
                 {"@type": "ListItem", "position": i, "item": {
                     "@type": "MobileApplication", "name": app[lang][0], "description": app[lang][1],
@@ -131,6 +132,8 @@ def html(lang):
 <meta name="description" content="{escape(t['desc'])}">
 <meta name="google-site-verification" content="OCTPneBe4vj1QeIcSyFVbSkTe37-fSuRtBiVnoZ0WiU">
 <meta name="naver-site-verification" content="6e1af2137c9187a4243309ac7e2573ee3f75bdf1">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="ko" href="{BASE}/">
 <link rel="alternate" hreflang="en" href="{BASE}/en/">
@@ -152,6 +155,7 @@ def html(lang):
 <body>
 <main>
   <header>
+    <picture><source srcset="/images/offtask-dark.svg" media="(prefers-color-scheme: dark)"><img class="logo" src="/images/offtask.svg" alt="Offtask" width="578" height="422"></picture>
     <h1>{BRAND}</h1>
     <p class="tag">{t['tagline']}</p>
     <p class="intro">{escape(t['intro'])}</p>
