@@ -40,7 +40,7 @@ for b in blocks:
 done
 
 echo "== 루트 파일"
-for f in robots.txt sitemap.xml llms.txt images/og.png; do
+for f in robots.txt sitemap.xml llms.txt images/og.png favicon.ico apple-touch-icon.png images/offtask.svg images/offtask-dark.svg images/offtask-icon.png; do
   [ "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$BASE/$f")" = 200 ] && ok "/$f 200" || bad "/$f 200"
 done
 [ "$(curl -s -o /dev/null -m 20 -w '%{http_code}' "$BASE/no-such-page-check")" = 404 ] && ok "없는 주소 404" || bad "없는 주소 404"
